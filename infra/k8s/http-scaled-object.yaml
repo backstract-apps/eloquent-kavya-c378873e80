@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eloquent-kavya-c378873e80-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-fa92ae-coll-b94a2e543ed14b239880e7c40df14b3b/ # e.g. /infallible-naveen-... eloquent-kavya-c378873e80/
+  scaleTargetRef:
+    name: eloquent-kavya-c378873e80-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eloquent-kavya-c378873e80-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
